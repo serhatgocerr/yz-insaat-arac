@@ -1,0 +1,117 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "T-Kesit"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 11.9,
+      "medyan": 7.65
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.1,
+      "max": 79.9,
+      "medyan": 42.6
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.2,
+      "medyan": 59.9
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.25
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.57
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 5.497346376183881,
+    "rmse": 9.783399875448605,
+    "r2": 0.8665172503919618
+  },
+  "taban": {
+    "mae": 19.956988250000002,
+    "rmse": 26.920788826447414,
+    "r2": -0.010697280812053567
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "ridge": {
+      "alpha": 1.0
+    },
+    "rastgele_orman": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 350,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "subsample": 0.85,
+      "min_samples_leaf": 2
+    },
+    "log_hedef": true
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi 400 yapay kiriş örneğinden oluşur; gerçek mesnet koşulları, çatlama ve sünme etkileri modellenmemiştir.",
+    "Eğitim aralığı dışındaki açıklık, yük veya kesit boyutlarında sehim tahmini doğruluğunu hızla kaybeder.",
+    "Bu araç yalnızca eğitim amaçlıdır; gerçek yapısal tasarım ve sehim tahkiki yerine geçmez."
+  ],
+  "veri_ozeti": "7d87f8279b0a6b88188a2779dfd35216b415ab3b9bf6b02f12ea2f939940d137",
+  "paket_no": 2023232049,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-22"
+}
