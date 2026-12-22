@@ -1,0 +1,129 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 120.0,
+      "max": 538.1,
+      "medyan": 315.35
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 297.5,
+      "medyan": 71.19999999999999
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 198.4,
+      "medyan": 0.0
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.1,
+      "max": 224.6,
+      "medyan": 174.2
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.01,
+      "max": 19.79,
+      "medyan": 6.305
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 863.9,
+      "max": 1348.6,
+      "medyan": 1072.8
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 462.2,
+      "max": 877.1,
+      "medyan": 632.1
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.5006234963694403,
+    "rmse": 4.4736334977739345,
+    "r2": 0.921624972625778
+  },
+  "taban": {
+    "mae": 13.42917203125,
+    "rmse": 16.043909780600455,
+    "r2": -0.008038976026240263
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "ridge": {
+      "alpha": 1.0
+    },
+    "rastgele_orman": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.8,
+      "min_samples_leaf": 2
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "alpha": 0.01,
+      "learning_rate_init": 0.005,
+      "max_iter": 1000,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi 400 yapay beton karışım numunesinden oluşur; gerçek laboratuvar kür ve sıkıştırma koşullarını yansıtmaz.",
+    "Eğitim aralığı dışındaki çok erken/ileri numune yaşları veya alışılmadık su-bağlayıcı oranlarında tahminler güvenilmezdir.",
+    "Agrega granülometrisi, çimento sınıfı ve ortam sıcaklığı gibi dayanımı etkileyen etkenler modelde yer almaz."
+  ],
+  "veri_ozeti": "617d76a8e09689d025faecf7e4d693b202731b89f9d21473191754d560e6a0a5",
+  "paket_no": 2023232049,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-22"
+}
