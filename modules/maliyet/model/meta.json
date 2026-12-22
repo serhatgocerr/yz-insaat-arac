@@ -1,0 +1,106 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 313.0,
+      "max": 3490.0,
+      "medyan": 1899.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Mersin"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 12420587.845528346,
+    "rmse": 17474761.134054806,
+    "r2": 0.9317671980909276
+  },
+  "taban": {
+    "mae": 55624737.34375,
+    "rmse": 67015222.76141307,
+    "r2": -0.0035006094427179058
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle, random_state=42)",
+    "ridge": {
+      "alpha": 1.0
+    },
+    "rastgele_orman": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "subsample": 0.8,
+      "min_samples_leaf": 2
+    },
+    "log_hedef": true
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi 400 yapay projeden oluşur; gerçek piyasa dalgalanmalarını ve ihale koşullarını yansıtmaz.",
+    "Eğitim aralığı dışındaki çok büyük alanlar, farklı şehirler veya olağan dışı kat sayıları için tahminler güvenilmezdir.",
+    "Malzeme kalitesi, cephe tasarımı ve enflasyon gibi tabloda yer almayan maliyet kalemleri modele dahil değildir."
+  ],
+  "veri_ozeti": "71ae7c0c5e83f8ee4d200b0ce957a11336f158b81f363f7146e033c2af45cc8b",
+  "paket_no": 2023232049,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-22"
+}
